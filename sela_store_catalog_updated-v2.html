@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محل سيلا - كتالوج رقمي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #070d0a;
+      color: #ecfdf5;
+      font-variant-numeric: lining-nums;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-28 bg-[#070d0a] text-emerald-50">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0b1510]/95 backdrop-blur border-b border-emerald-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-extrabold text-white">محل سيلا</h1>
+              <span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                كتالوج رقمي
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-200/80 mt-0.5">
+              أمام البريد بجوار مسجد الهداية • طلب واتساب: <span dir="ltr" class="font-bold text-emerald-300">01034845253</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="https://wa.me/201034845253?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%84%20%D8%B3%D9%8A%D9%84%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition"
+          >
+            <span>واتساب مباشر</span>
+          </a>
+          <button
+            id="openCartBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 bg-[#112219] hover:bg-[#173023] text-emerald-100 border border-emerald-700/70 font-bold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            <span>السلة</span>
+            <span id="headerCartCount" class="bg-emerald-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1">
+
+    <!-- Welcome & Unit Guide -->
+    <section class="bg-[#0d1a14] border border-emerald-900/60 rounded-3xl p-5 sm:p-6 mb-6">
+      <span class="inline-block text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full mb-3">
+        جملة وقطاعي • فرط بالكيلو وعبوات بالقطعة
+      </span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+        كل احتياجات بيتك من <span class="text-emerald-400">المنظفات والورقيات</span> في مكان واحد
+      </h2>
+      <p class="text-sm text-emerald-100/75 leading-relaxed mb-4">
+        تصفح منتجات محل سيلا، اختر الكمية بالكيلو للمنتجات الفرط أو بالقطعة للعبوات الجاهزة، وأرسل طلبك مباشرة عبر واتساب على الرقم <span dir="ltr" class="font-bold text-emerald-300">01034845253</span>.
+      </p>
+      <div class="bg-[#09120e] border border-emerald-900/50 rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 font-extrabold px-2.5 py-0.5 rounded-md">كجم</span>
+          <span class="text-emerald-100/90">المنتجات الفرط (برميل): تُطلب بالكيلو</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-extrabold px-2.5 py-0.5 rounded-md">قطعة</span>
+          <span class="text-emerald-100/90">العبوات الجاهزة والمناديل: سعر القطعة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Stats -->
+    <div class="bg-[#0d1a14] border border-emerald-900/60 rounded-2xl p-3.5 mb-5 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+      <div class="relative flex-1">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="ابحث عن صنف، ماركة، أو حجم..."
+          class="w-full pr-4 pl-10 py-2.5 rounded-xl bg-[#070d0a] border border-emerald-800/70 text-white placeholder-emerald-200/40 focus:border-emerald-400 outline-none text-sm"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="مسح البحث"
+          class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-emerald-300/70 hover:text-white font-bold text-lg leading-none cursor-pointer"
+        >×</button>
+      </div>
+      <div id="countLabel" class="text-xs font-bold text-emerald-200/80 bg-[#09120e] border border-emerald-900/60 px-3.5 py-2 rounded-xl text-center shrink-0">
+        جاري التحميل...
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 sm:flex-wrap sm:overflow-visible"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-[#0d1a14] border border-dashed border-emerald-800/70 rounded-2xl p-10 text-center">
+      <p class="text-white font-bold text-lg mb-1">لا توجد أصناف مطابقة</p>
+      <p class="text-emerald-200/65 text-sm mb-4">جرّب كلمة أخرى أو ارجع لقسم «الكل».</p>
+      <button id="resetFilterBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+        إعادة ضبط الفلترة
+      </button>
+    </div>
+
+    <!-- Regular Products -->
+    <section id="regularSection">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+          <span class="w-2.5 h-6 rounded-full bg-emerald-500 inline-block"></span>
+          <span>المنتجات المعبأة والقطعة</span>
+        </h2>
+        <span id="regularCount" class="text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full"></span>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Bulk Products -->
+    <section id="bulkSection" class="mt-10 pt-8 border-t border-dashed border-amber-500/30">
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-amber-300 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-amber-400 inline-block"></span>
+            <span>منتجات فرط</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-amber-100/75 mt-0.5">أصناف الفرط المتاحة حالياً بالمحل (صابون، فينيك، كلور، ديتول، معطر أرضيات، هاند وش).</p>
+        </div>
+        <span id="bulkCount" class="text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-500/30 px-3 py-1 rounded-full self-start sm:self-center"></span>
+      </div>
+      <div id="bulkGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Cart Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#0b1510]/95 backdrop-blur border-t border-emerald-900/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span id="bottomCartCount" class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-extrabold flex items-center justify-center text-sm">0</span>
+        <div>
+          <div class="text-[11px] text-emerald-200/70">الإجمالي المبدئي (قبل الشحن إن وُجد)</div>
+          <div id="bottomCartTotal" class="text-base font-extrabold text-emerald-300">0 ج.م</div>
+        </div>
+      </div>
+      <button
+        id="bottomReviewBtn"
+        type="button"
+        class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition cursor-pointer"
+      >
+        مراجعة الطلب وإرسال واتساب
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <aside class="relative mr-auto h-full w-full max-w-md bg-[#0c1712] border-r border-emerald-900/70 flex flex-col justify-between p-5">
+      <div class="flex items-center justify-between pb-4 border-b border-emerald-900/60">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">سلة الطلبات</h3>
+          <p class="text-xs text-emerald-200/70">راجع الكميات ثم أرسل الطلب عبر واتساب</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="text-emerald-200 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+
+      <div id="cartFeedback" class="hidden mb-3 text-xs font-bold text-amber-200 bg-amber-950/70 border border-amber-500/35 rounded-xl px-3 py-2"></div>
+
+      <div class="pt-4 border-t border-emerald-900/60 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="customerName" type="text" placeholder="الاسم (اختياري)" class="bg-[#070d0a] border border-emerald-800/70 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-200/40 outline-none" />
+          <input id="customerNote" type="text" placeholder="ملاحظات / عنوان (اختياري)" class="bg-[#070d0a] border border-emerald-800/70 rounded-xl px-3 py-2 text-xs text-white placeholder-emerald-200/40 outline-none" />
+        </div>
+        <div class="flex items-center justify-between text-sm font-extrabold">
+          <span class="text-emerald-200/80">الإجمالي المبدئي:</span>
+          <span id="drawerTotal" class="text-emerald-300 text-base">0 ج.م</span>
+        </div>
+        <div class="flex gap-2">
+          <button id="clearCartBtn" type="button" class="px-4 py-2.5 rounded-xl bg-red-500/15 text-red-300 border border-red-500/30 text-xs font-bold hover:bg-red-500/25 transition cursor-pointer">
+            تفريغ
+          </button>
+          <button id="sendWhatsappOrderBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+            إرسال الطلب عبر واتساب
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201034845253";
+    const STORAGE_KEY = "sela_store_cart_v1";
+
+    // Smart image extension fallback: tries .png, .png.png, .png.jpg, .jpg, .jpeg
+    function handleImgError(imgEl, basePath, isBulk) {
+      const exts = [".png.png", ".png.jpg", ".jpg", ".jpeg"];
+      let step = parseInt(imgEl.dataset.fallbackStep || "0", 10);
+      if (step < exts.length) {
+        imgEl.dataset.fallbackStep = String(step + 1);
+        imgEl.src = basePath + exts[step];
+      } else {
+        imgEl.onerror = null;
+        const bg = isBulk ? "%231f1606" : "%230b1d15";
+        const fg = isBulk ? "%23fbbf24" : "%2310b981";
+        const label = encodeURIComponent(isBulk ? "كجم" : "قطعة");
+        imgEl.src = `data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240' viewBox='0 0 400 240'><rect width='400' height='240' fill='${bg}'/><text x='200' y='128' text-anchor='middle' font-family='Cairo,sans-serif' font-size='28' font-weight='800' fill='${fg}'>${label}</text></svg>`;
+      }
+    }
+
+    const products = [
+      // منظفات ومعطرات للملابس (30)
+      { id: "bahi-5", name: "باهي عادي — فئة 5 ج", category: "منظفات ومعطرات للملابس", priceNum: 5, price: "5 ج", img: "images/bahi-5.png", isBulk: false },
+      { id: "bahi-10", name: "باهي عادي — فئة 10 ج", category: "منظفات ومعطرات للملابس", priceNum: 10, price: "10 ج", img: "images/bahi-10.png", isBulk: false },
+      { id: "bahi-15", name: "باهي عادي — فئة 15 ج", category: "منظفات ومعطرات للملابس", priceNum: 15, price: "15 ج", img: "images/bahi-15.png", isBulk: false },
+      { id: "bahi-20", name: "باهي عادي — فئة 20 ج", category: "منظفات ومعطرات للملابس", priceNum: 20, price: "20 ج", img: "images/bahi-20.png", isBulk: false },
+      { id: "bahi-25", name: "باهي عادي — فئة 25 ج", category: "منظفات ومعطرات للملابس", priceNum: 25, price: "25 ج", img: "images/bahi-25.png", isBulk: false },
+      { id: "bahi-30", name: "باهي عادي — فئة 30 ج", category: "منظفات ومعطرات للملابس", priceNum: 30, price: "30 ج", img: "images/bahi-30.png", isBulk: false },
+      { id: "oxi-5", name: "أوكسي عادي — فئة 5 ج", category: "منظفات ومعطرات للملابس", priceNum: 5, price: "5 ج", img: "images/oxi-5.png", isBulk: false },
+      { id: "oxi-10", name: "أوكسي عادي — فئة 10 ج", category: "منظفات ومعطرات للملابس", priceNum: 10, price: "10 ج", img: "images/oxi-10.png", isBulk: false },
+      { id: "oxi-15", name: "أوكسي عادي — فئة 15 ج", category: "منظفات ومعطرات للملابس", priceNum: 15, price: "15 ج", img: "images/oxi-15.png", isBulk: false },
+      { id: "oxi-20", name: "أوكسي عادي — فئة 20 ج", category: "منظفات ومعطرات للملابس", priceNum: 20, price: "20 ج", img: "images/oxi-20.png", isBulk: false },
+      { id: "oxi-25", name: "أوكسي عادي — فئة 25 ج", category: "منظفات ومعطرات للملابس", priceNum: 25, price: "25 ج", img: "images/oxi-25.png", isBulk: false },
+      { id: "farida-1l", name: "فريدة معطر أقمشة — 1 لتر", category: "منظفات ومعطرات للملابس", priceNum: 60, price: "60 ج", img: "images/farida-1l.png", isBulk: false },
+      { id: "farida-2l", name: "فريدة معطر أقمشة — 2 لتر", category: "منظفات ومعطرات للملابس", priceNum: 100, price: "100 ج", img: "images/farida-2l.png", isBulk: false },
+      { id: "velvetta-750ml", name: "فلفيتا معطر أقمشة — 750 ملل", category: "منظفات ومعطرات للملابس", priceNum: 35, price: "35 ج", img: "images/velvetta-750ml.png", isBulk: false },
+      { id: "bahi-1kg", name: "باهي عادي — 1 كجم", category: "منظفات ومعطرات للملابس", priceNum: 70, price: "70 ج", img: "images/bahi-1kg.png", isBulk: false },
+      { id: "bahi-1-5kg", name: "باهي عادي — 1.5 كجم", category: "منظفات ومعطرات للملابس", priceNum: 90, price: "90 ج", img: "images/bahi-1-5kg.png", isBulk: false },
+      { id: "bahi-2kg", name: "باهي عادي — 2 كجم", category: "منظفات ومعطرات للملابس", priceNum: 114, price: "114 ج", img: "images/bahi-2kg.png", isBulk: false },
+      { id: "bahi-auto-2-5kg", name: "باهي أوتوماتيك — 2.5 كجم", category: "منظفات ومعطرات للملابس", priceNum: 125, price: "125 ج", img: "images/bahi-auto-2-5kg.png", isBulk: false },
+      { id: "bahi-auto-4-5kg", name: "باهي أوتوماتيك — 4.5 كجم", category: "منظفات ومعطرات للملابس", priceNum: 260, price: "260 ج", img: "images/bahi-auto-4-5kg.png", isBulk: false },
+      { id: "bahi-auto-9kg", name: "باهي أوتوماتيك — 9 كجم", category: "منظفات ومعطرات للملابس", priceNum: 450, price: "450 ج", img: "images/bahi-auto-9kg.png", isBulk: false },
+      { id: "oxi-500g", name: "أوكسي عادي — نص كيلو", category: "منظفات ومعطرات للملابس", priceNum: 45, price: "45 ج", img: "images/oxi-500g.png", isBulk: false },
+      { id: "oxi-1kg", name: "أوكسي عادي — 1 كجم", category: "منظفات ومعطرات للملابس", priceNum: 75, price: "75 ج", img: "images/oxi-1kg.png", isBulk: false },
+      { id: "oxi-1-5kg", name: "أوكسي عادي — 1.5 كجم", category: "منظفات ومعطرات للملابس", priceNum: 110, price: "110 ج", img: "images/oxi-1-5kg.png", isBulk: false },
+      { id: "oxi-2kg", name: "أوكسي عادي — 2 كجم", category: "منظفات ومعطرات للملابس", priceNum: 140, price: "140 ج", img: "images/oxi-2kg.png", isBulk: false },
+      { id: "oxi-3kg", name: "أوكسي عادي — 3 كجم", category: "منظفات ومعطرات للملابس", priceNum: 195, price: "195 ج", img: "images/oxi-3kg.png", isBulk: false },
+      { id: "oxi-gel-2-5l", name: "أوكسي چيل أوتوماتيك — 2.5 لتر", category: "منظفات ومعطرات للملابس", priceNum: 200, price: "200 ج", img: "images/oxi-gel-2-5l.png", isBulk: false },
+      { id: "oxi-gel-4l", name: "أوكسي چيل أوتوماتيك — 4 لتر", category: "منظفات ومعطرات للملابس", priceNum: 320, price: "320 ج", img: "images/oxi-gel-4l.png", isBulk: false },
+      { id: "oxi-auto-4kg", name: "أوكسي باودر أوتوماتيك — 4 كجم", category: "منظفات ومعطرات للملابس", priceNum: 260, price: "260 ج", img: "images/oxi-auto-4kg.png", isBulk: false },
+      { id: "oxi-auto-5kg", name: "أوكسي باودر أوتوماتيك — 5 كجم", category: "منظفات ومعطرات للملابس", priceNum: 325, price: "325 ج", img: "images/oxi-auto-5kg.png", isBulk: false },
+      { id: "oxi-auto-9kg", name: "أوكسي باودر أوتوماتيك — 9 كجم", category: "منظفات ومعطرات للملابس", priceNum: 500, price: "500 ج", img: "images/oxi-auto-9kg.png", isBulk: false },
+
+      // كلور ومطهرات (8)
+      { id: "cloril-white", name: "كلوريل أبيض", category: "كلور ومطهرات", priceNum: 30, price: "30 ج", img: "images/cloril-white.png", isBulk: false },
+      { id: "cloril-color", name: "كلوريل ألوان", category: "كلور ومطهرات", priceNum: 55, price: "55 ج", img: "images/cloril-color.png", isBulk: false },
+      { id: "lida-white", name: "كلور ليدا أبيض", category: "كلور ومطهرات", priceNum: 25, price: "25 ج", img: "images/lida-white.png", isBulk: false },
+      { id: "clorox-white-1l", name: "كلوركس أبيض — 1 لتر", category: "كلور ومطهرات", priceNum: 35, price: "35 ج", img: "images/clorox-white-1l.png", isBulk: false },
+      { id: "clorox-color-750ml", name: "كلوركس ألوان — 750 ملل", category: "كلور ومطهرات", priceNum: 55, price: "55 ج", img: "images/clorox-color-750ml.png", isBulk: false },
+      { id: "clorox-color-1l", name: "كلوركس ألوان — 1 لتر", category: "كلور ومطهرات", priceNum: 65, price: "65 ج", img: "images/clorox-color-1l.png", isBulk: false },
+      { id: "general-floor", name: "جينرل — مطهر ومعطر أرضيات", category: "كلور ومطهرات", priceNum: 45, price: "45 ج", img: "images/general-floor.png", isBulk: false },
+      { id: "brix-floor", name: "بريكس — مطهر ومعطر أرضيات", category: "كلور ومطهرات", priceNum: 45, price: "45 ج", img: "images/brix-floor.png", isBulk: false },
+
+      // المبيدات (3)
+      { id: "laanat-faraana", name: "لعنة فراعنة", category: "المبيدات", priceNum: 30, price: "30 ج", img: "images/laanat-faraana.png", isBulk: false },
+      { id: "kerox", name: "كيروكس", category: "المبيدات", priceNum: 100, price: "100 ج", img: "images/kerox.png", isBulk: false },
+      { id: "persol-crawling", name: "بيرسول زاحف", category: "المبيدات", priceNum: 75, price: "75 ج", img: "images/persol-crawling.png", isBulk: false },
+
+      // صابون ومنظفات (15)
+      { id: "soap-doush", name: "صابون دوش", category: "صابون ومنظفات", priceNum: 15, price: "15 ج", img: "images/soap-doush.png", isBulk: false },
+      { id: "soap-rivoli-sm", name: "صابون ريفولي — صغيرة", category: "صابون ومنظفات", priceNum: 16, price: "16 ج", img: "images/soap-rivoli-sm.png", isBulk: false },
+      { id: "soap-rivoli-lg", name: "صابون ريفولي — كبيرة", category: "صابون ومنظفات", priceNum: 25, price: "25 ج", img: "images/soap-rivoli-lg.png", isBulk: false },
+      { id: "soap-joy-sm", name: "صابون چوي — صغيرة", category: "صابون ومنظفات", priceNum: 16, price: "16 ج", img: "images/soap-joy-sm.png", isBulk: false },
+      { id: "soap-joy-lg", name: "صابون چوي — كبيرة", category: "صابون ومنظفات", priceNum: 25, price: "25 ج", img: "images/soap-joy-lg.png", isBulk: false },
+      { id: "soap-royal", name: "صابون رويال", category: "صابون ومنظفات", priceNum: 18, price: "18 ج", img: "images/soap-royal.png", isBulk: false },
+      { id: "soap-savanna", name: "صابون سافانا", category: "صابون ومنظفات", priceNum: 17, price: "17 ج", img: "images/soap-savanna.png", isBulk: false },
+      { id: "soap-camay", name: "صابون يد كاميه", category: "صابون ومنظفات", priceNum: 25, price: "25 ج", img: "images/soap-camay.png", isBulk: false },
+      { id: "soap-lux", name: "صابون يد لوكس", category: "صابون ومنظفات", priceNum: 25, price: "25 ج", img: "images/soap-lux.png", isBulk: false },
+      { id: "soap-duru-olive", name: "صابون دورو — زيتون", category: "صابون ومنظفات", priceNum: 30, price: "30 ج", img: "images/soap-duru-olive.png", isBulk: false },
+      { id: "soap-duru-glycerin", name: "صابون دورو — جلسرين", category: "صابون ومنظفات", priceNum: 30, price: "30 ج", img: "images/soap-duru-glycerin.png", isBulk: false },
+      { id: "soap-dettol-sm", name: "صابون ديتول — صغير", category: "صابون ومنظفات", priceNum: 25, price: "25 ج", img: "images/soap-dettol-sm.png", isBulk: false },
+      { id: "soap-dettol-md", name: "صابون ديتول — وسط", category: "صابون ومنظفات", priceNum: 30, price: "30 ج", img: "images/soap-dettol-md.png", isBulk: false },
+      { id: "soap-dettol-lg", name: "صابون ديتول — كبير", category: "صابون ومنظفات", priceNum: 45, price: "45 ج", img: "images/soap-dettol-lg.png", isBulk: false },
+      { id: "soap-duru-jar", name: "صابون دورو — برطمان", category: "صابون ومنظفات", priceNum: 60, price: "60 ج", img: "images/soap-duru-jar.png", isBulk: false },
+
+      // صابون سائل (15)
+      { id: "pril-650ml", name: "صابون سائل بريل — 650 ملل", category: "صابون سائل", priceNum: 50, price: "50 ج", img: "images/pril-650ml.png", isBulk: false },
+      { id: "pril-1l", name: "صابون سائل بريل — 1 لتر", category: "صابون سائل", priceNum: 70, price: "70 ج", img: "images/pril-1l.png", isBulk: false },
+      { id: "fiba-750ml", name: "صابون سائل فيبا — 750 ملل", category: "صابون سائل", priceNum: 40, price: "40 ج", img: "images/fiba-750ml.png", isBulk: false },
+      { id: "oxi-liq-600ml", name: "صابون سائل أوكسي — 600 ملل", category: "صابون سائل", priceNum: 45, price: "45 ج", img: "images/oxi-liq-600ml.png", isBulk: false },
+      { id: "wafer-700ml", name: "صابون سائل وفير — 700 ملل", category: "صابون سائل", priceNum: 35, price: "35 ج", img: "images/wafer-700ml.png", isBulk: false },
+      { id: "lida-liq-600ml", name: "صابون سائل ليدا — 600 ملل", category: "صابون سائل", priceNum: 30, price: "30 ج", img: "images/lida-liq-600ml.png", isBulk: false },
+      { id: "pril-2-5kg", name: "صابون سائل بريل — 2.5 كجم", category: "صابون سائل", priceNum: 130, price: "130 ج", img: "images/pril-2-5kg.png", isBulk: false },
+      { id: "pril-4kg", name: "صابون سائل بريل — 4 كجم", category: "صابون سائل", priceNum: 200, price: "200 ج", img: "images/pril-4kg.png", isBulk: false },
+      { id: "fiba-4l", name: "صابون سائل فيبا — 4 لتر", category: "صابون سائل", priceNum: 170, price: "170 ج", img: "images/fiba-4l.png", isBulk: false },
+      { id: "fiba-4-6l", name: "صابون سائل فيبا — 4.6 لتر", category: "صابون سائل", priceNum: 190, price: "190 ج", img: "images/fiba-4-6l.png", isBulk: false },
+      { id: "oxi-liq-2-5l", name: "صابون سائل أوكسي — 2.5 لتر", category: "صابون سائل", priceNum: 130, price: "130 ج", img: "images/oxi-liq-2-5l.png", isBulk: false },
+      { id: "oxi-liq-4l", name: "صابون سائل أوكسي — 4 لتر", category: "صابون سائل", priceNum: 170, price: "170 ج", img: "images/oxi-liq-4l.png", isBulk: false },
+      { id: "wafer-4l", name: "صابون سائل وفير — 4 لتر", category: "صابون سائل", priceNum: 130, price: "130 ج", img: "images/wafer-4l.png", isBulk: false },
+      { id: "pearl-3kg", name: "صابون سائل بيرل — 3 كجم", category: "صابون سائل", priceNum: 125, price: "125 ج", img: "images/pearl-3kg.png", isBulk: false },
+      { id: "ahlahem-10kg", name: "صابون سائل أحلاهم — 10 كجم", category: "صابون سائل", priceNum: 220, price: "220 ج", img: "images/ahlahem-10kg.png", isBulk: false },
+
+      // عناية شخصية (11)
+      { id: "shower-farida-650ml", name: "شاور چيل فريدة — 650 ملل", category: "عناية شخصية", priceNum: 85, price: "85 ج", img: "images/shower-farida-650ml.png", isBulk: false },
+      { id: "shower-farida-1-2l", name: "شاور چيل فريدة — 1.2 لتر", category: "عناية شخصية", priceNum: 135, price: "135 ج", img: "images/shower-farida-1-2l.png", isBulk: false },
+      { id: "shower-farida-3l", name: "شاور چيل فريدة — 3 لتر", category: "عناية شخصية", priceNum: 285, price: "285 ج", img: "images/shower-farida-3l.png", isBulk: false },
+      { id: "shower-lozan-2l", name: "شاور چيل لوزان — 2 لتر", category: "عناية شخصية", priceNum: 75, price: "75 ج", img: "images/shower-lozan-2l.png", isBulk: false },
+      { id: "shower-camay-1l", name: "شاور چيل كاميه — 1 لتر", category: "عناية شخصية", priceNum: 130, price: "130 ج", img: "images/shower-camay-1l.png", isBulk: false },
+      { id: "shower-lux-1l", name: "شاور چيل لوكس — 1 لتر", category: "عناية شخصية", priceNum: 75, price: "75 ج", img: "images/shower-lux-1l.png", isBulk: false },
+      { id: "shower-rivoli-500ml", name: "شاور چيل ريفولي — 500 ملل", category: "عناية شخصية", priceNum: 60, price: "60 ج", img: "images/shower-rivoli-500ml.png", isBulk: false },
+      { id: "shower-rivoli-2l", name: "شاور چيل ريفولي — 2 لتر", category: "عناية شخصية", priceNum: 175, price: "175 ج", img: "images/shower-rivoli-2l.png", isBulk: false },
+      { id: "shower-doush-500ml", name: "شاور چيل دوش — 500 ملل", category: "عناية شخصية", priceNum: 55, price: "55 ج", img: "images/shower-doush-500ml.png", isBulk: false },
+      { id: "shower-doush-1l", name: "شاور چيل دوش — 1 لتر", category: "عناية شخصية", priceNum: 80, price: "80 ج", img: "images/shower-doush-1l.png", isBulk: false },
+      { id: "shower-doush-1-8l", name: "شاور چيل دوش — 1.8 لتر", category: "عناية شخصية", priceNum: 130, price: "130 ج", img: "images/shower-doush-1-8l.png", isBulk: false },
+
+      // المناديل (15)
+      { id: "familia-pull", name: "مناديل فاميليا سحب", category: "المناديل", priceNum: 30, price: "30 ج", img: "images/familia-pull.png", isBulk: false },
+      { id: "familia-toilet-6", name: "مناديل فاميليا تواليت — 5+1", category: "المناديل", priceNum: 60, price: "60 ج", img: "images/familia-toilet-6.png", isBulk: false },
+      { id: "familia-toilet-compact-2", name: "مناديل فاميليا تواليت مضغوط — 2", category: "المناديل", priceNum: 25, price: "25 ج", img: "images/familia-toilet-compact-2.png", isBulk: false },
+      { id: "familia-kitchen-2", name: "مناديل فاميليا مطبخ — 2", category: "المناديل", priceNum: 25, price: "25 ج", img: "images/familia-kitchen-2.png", isBulk: false },
+      { id: "familia-kitchen-6", name: "مناديل فاميليا مطبخ — 5+1", category: "المناديل", priceNum: 65, price: "65 ج", img: "images/familia-kitchen-6.png", isBulk: false },
+      { id: "familia-kitchen-8", name: "مناديل فاميليا مطبخ — 6+2", category: "المناديل", priceNum: 75, price: "75 ج", img: "images/familia-kitchen-8.png", isBulk: false },
+      { id: "papia-pull-4ply", name: "مناديل بابيا سحب — 4 طبقة", category: "المناديل", priceNum: 35, price: "35 ج", img: "images/papia-pull-4ply.png", isBulk: false },
+      { id: "papia-toilet-6", name: "مناديل بابيا تواليت — 5+1", category: "المناديل", priceNum: 65, price: "65 ج", img: "images/papia-toilet-6.png", isBulk: false },
+      { id: "papia-kitchen-2", name: "مناديل بابيا مطبخ — 2", category: "المناديل", priceNum: 40, price: "40 ج", img: "images/papia-kitchen-2.png", isBulk: false },
+      { id: "papia-kitchen-6", name: "مناديل بابيا مطبخ — 5+1", category: "المناديل", priceNum: 90, price: "90 ج", img: "images/papia-kitchen-6.png", isBulk: false },
+      { id: "zeina-pull", name: "مناديل زينة سحب", category: "المناديل", priceNum: 30, price: "30 ج", img: "images/zeina-pull.png", isBulk: false },
+      { id: "zeina-toilet-6", name: "مناديل زينة تواليت — 5+1", category: "المناديل", priceNum: 60, price: "60 ج", img: "images/zeina-toilet-6.png", isBulk: false },
+      { id: "zeina-toilet-compact-2", name: "مناديل زينة تواليت مضغوط — 2", category: "المناديل", priceNum: 25, price: "25 ج", img: "images/zeina-toilet-compact-2.png", isBulk: false },
+      { id: "zeina-kitchen-2", name: "مناديل زينة مطبخ — 2", category: "المناديل", priceNum: 25, price: "25 ج", img: "images/zeina-kitchen-2.png", isBulk: false },
+      { id: "zeina-6", name: "مناديل زينة — 5+1", category: "المناديل", priceNum: 65, price: "65 ج", img: "images/zeina-6.png", isBulk: false },
+
+      // منتجات فرط (6)
+      { id: "bulk-soap", name: "صابون فرط", category: "منتجات فرط", priceNum: 10, price: "10 ج", img: "images/bulk-soap.png", isBulk: true },
+      { id: "bulk-phenyle", name: "فينيك فرط", category: "منتجات فرط", priceNum: 10, price: "10 ج", img: "images/bulk-phenyle.png", isBulk: true },
+      { id: "bulk-chlorine", name: "كلور فرط", category: "منتجات فرط", priceNum: 10, price: "10 ج", img: "images/bulk-chlorine.png", isBulk: true },
+      { id: "bulk-dettol", name: "ديتول فرط", category: "منتجات فرط", priceNum: 10, price: "10 ج", img: "images/bulk-dettol.png", isBulk: true },
+      { id: "bulk-floor-freshener", name: "معطر أرضيات فرط", category: "منتجات فرط", priceNum: 20, price: "20 ج", img: "images/bulk-floor-freshener.png", isBulk: true },
+      { id: "bulk-handwash", name: "هاند وش فرط", category: "منتجات فرط", priceNum: 30, price: "30 ج", img: "images/bulk-handwash.png", isBulk: true }
+    ];
+
+    const categories = [
+      "الكل",
+      "منتجات فرط",
+      "منظفات ومعطرات للملابس",
+      "صابون سائل",
+      "صابون ومنظفات",
+      "المناديل",
+      "المبيدات",
+      "كلور ومطهرات",
+      "عناية شخصية",
+      "معطرات جو",
+      "منظفات منزلية"
+    ];
+
+    let activeCategory = "الكل";
+    let cart = loadCart();
+
+    const tabsEl = document.getElementById("tabs");
+    const productsGridEl = document.getElementById("productsGrid");
+    const bulkGridEl = document.getElementById("bulkGrid");
+    const regularSectionEl = document.getElementById("regularSection");
+    const bulkSectionEl = document.getElementById("bulkSection");
+    const emptyStateEl = document.getElementById("emptyState");
+    const searchEl = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const countLabelEl = document.getElementById("countLabel");
+    const regularCountEl = document.getElementById("regularCount");
+    const bulkCountEl = document.getElementById("bulkCount");
+    const resetFilterBtn = document.getElementById("resetFilterBtn");
+
+    const cartDrawerEl = document.getElementById("cartDrawer");
+    const cartItemsListEl = document.getElementById("cartItemsList");
+    const cartFeedbackEl = document.getElementById("cartFeedback");
+    const headerCartCountEl = document.getElementById("headerCartCount");
+    const bottomCartCountEl = document.getElementById("bottomCartCount");
+    const bottomCartTotalEl = document.getElementById("bottomCartTotal");
+    const drawerTotalEl = document.getElementById("drawerTotal");
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch {}
+      renderCartUI();
+    }
+
+    function showFeedback(text) {
+      cartFeedbackEl.textContent = text;
+      cartFeedbackEl.classList.remove("hidden");
+    }
+
+    function clearFeedback() {
+      cartFeedbackEl.textContent = "";
+      cartFeedbackEl.classList.add("hidden");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      clearFeedback();
+      saveCart();
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      clearFeedback();
+      saveCart();
+    }
+
+    function createCardHTML(item) {
+      const qty = cart[item.id] || 0;
+      const badge = item.isBulk
+        ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+        : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      const unitLabel = item.isBulk ? "كجم" : "قطعة";
+      const basePath = item.img.replace(/\.png$/i, "");
+
+      return `
+        <article class="bg-[#0d1a14] rounded-2xl border border-emerald-900/60 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 bg-[#08110d] overflow-hidden">
+              <img
+                src="${item.img}"
+                alt="${item.name}"
+                loading="lazy"
+                data-fallback-step="0"
+                onerror="handleImgError(this, '${basePath}', ${item.isBulk})"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2.5 left-2.5 text-[11px] font-extrabold px-2 py-0.5 rounded-md ${item.isBulk ? "bg-amber-500 text-slate-950" : "bg-emerald-500 text-slate-950"}">
+                ${unitLabel}
+              </span>
+            </div>
+            <div class="p-3.5">
+              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2 ${badge}">
+                ${item.category}
+              </span>
+              <h3 class="font-bold text-white text-sm leading-snug mb-2 min-h-[2.5rem]">${item.name}</h3>
+              <div class="text-base font-extrabold ${item.isBulk ? "text-amber-300" : "text-emerald-300"}">${item.price}</div>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5">
+            ${qty > 0 ? `
+              <div class="flex items-center justify-between bg-[#070d0a] border border-emerald-700/70 rounded-xl p-1">
+                <button type="button" data-dec="${item.id}" class="w-9 h-8 rounded-lg bg-emerald-900/60 text-white font-extrabold cursor-pointer">-</button>
+                <span class="text-sm font-extrabold text-emerald-300">${qty} ${unitLabel}</span>
+                <button type="button" data-inc="${item.id}" class="w-9 h-8 rounded-lg bg-emerald-500 text-slate-950 font-extrabold cursor-pointer">+</button>
+              </div>
+            ` : `
+              <button type="button" data-add="${item.id}" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                أضف للسلة
+              </button>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindGridActions(container) {
+      container.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(btn.dataset.add)));
+      container.querySelectorAll("[data-inc]").forEach(btn => btn.addEventListener("click", () => updateQty(btn.dataset.inc, 1)));
+      container.querySelectorAll("[data-dec]").forEach(btn => btn.addEventListener("click", () => updateQty(btn.dataset.dec, -1)));
+    }
+
+    function renderCartUI() {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => ({ item: products.find(p => p.id === id), qty }))
+        .filter(x => x.item && x.qty > 0);
+
+      const totalQty = entries.reduce((sum, x) => sum + x.qty, 0);
+      const totalPrice = entries.reduce((sum, x) => sum + (x.item.priceNum * x.qty), 0);
+
+      headerCartCountEl.textContent = totalQty;
+      bottomCartCountEl.textContent = totalQty;
+      bottomCartTotalEl.textContent = `${totalPrice} ج.م`;
+      drawerTotalEl.textContent = `${totalPrice} ج.م`;
+
+      if (entries.length === 0) {
+        cartItemsListEl.innerHTML = `<div class="text-center text-emerald-200/60 text-sm py-10">السلة فارغة حالياً.</div>`;
+      } else {
+        cartItemsListEl.innerHTML = entries.map(({ item, qty }) => `
+          <div class="bg-[#070d0a] border border-emerald-900/70 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-white">${item.name}</div>
+              <div class="text-xs text-emerald-300">${item.priceNum * qty} ج.م (${qty} ${item.isBulk ? "كجم" : "قطعة"})</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-drawer-dec="${item.id}" class="w-7 h-7 rounded-lg bg-emerald-900/70 text-white font-bold cursor-pointer">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${qty}</span>
+              <button type="button" data-drawer-inc="${item.id}" class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join("");
+
+        cartItemsListEl.querySelectorAll("[data-drawer-dec]").forEach(btn => btn.addEventListener("click", () => updateQty(btn.dataset.drawerDec, -1)));
+        cartItemsListEl.querySelectorAll("[data-drawer-inc]").forEach(btn => btn.addEventListener("click", () => updateQty(btn.dataset.drawerInc, 1)));
+      }
+      render();
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = categories.map(cat => {
+        const isBulkTab = cat === "منتجات فرط";
+        const isActive = activeCategory === cat;
+        let classes = "shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ";
+        if (isActive && isBulkTab) classes += "bg-amber-400 text-slate-950 border-amber-400";
+        else if (isActive) classes += "bg-emerald-500 text-slate-950 border-emerald-500";
+        else if (isBulkTab) classes += "bg-amber-500/10 text-amber-300 border-amber-500/30 hover:bg-amber-500/20";
+        else classes += "bg-[#0d1a14] text-emerald-100/85 border-emerald-900/70 hover:border-emerald-500/50";
+        return `<button type="button" class="${classes}" data-cat="${cat}">${cat}</button>`;
+      }).join("");
+
+      tabsEl.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        render();
+      }));
+    }
+
+    function render() {
+      renderTabs();
+      const q = searchEl.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", !q);
+
+      const matches = products.filter(p => {
+        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.price.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const regularItems = matches.filter(p => !p.isBulk);
+      const bulkItems = matches.filter(p => p.isBulk);
+
+      countLabelEl.textContent = `إجمالي الكتالوج: ${products.length} صنف — المعروض: ${matches.length}`;
+
+      if (matches.length === 0) {
+        emptyStateEl.classList.remove("hidden");
+        regularSectionEl.classList.add("hidden");
+        bulkSectionEl.classList.add("hidden");
+        return;
+      }
+
+      emptyStateEl.classList.add("hidden");
+
+      if (regularItems.length > 0) {
+        regularSectionEl.classList.remove("hidden");
+        regularCountEl.textContent = `${regularItems.length} صنف`;
+        productsGridEl.innerHTML = regularItems.map(createCardHTML).join("");
+        bindGridActions(productsGridEl);
+      } else {
+        regularSectionEl.classList.add("hidden");
+        productsGridEl.innerHTML = "";
+      }
+
+      if (bulkItems.length > 0) {
+        bulkSectionEl.classList.remove("hidden");
+        bulkCountEl.textContent = `${bulkItems.length} صنف`;
+        bulkGridEl.innerHTML = bulkItems.map(createCardHTML).join("");
+        bindGridActions(bulkGridEl);
+      } else {
+        bulkSectionEl.classList.add("hidden");
+        bulkGridEl.innerHTML = "";
+      }
+    }
+
+    function openCart() { clearFeedback(); cartDrawerEl.classList.remove("hidden"); }
+    function closeCart() { cartDrawerEl.classList.add("hidden"); }
+
+    searchEl.addEventListener("input", render);
+    clearSearchBtn.addEventListener("click", () => { searchEl.value = ""; render(); });
+    resetFilterBtn.addEventListener("click", () => { searchEl.value = ""; activeCategory = "الكل"; render(); });
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("bottomReviewBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartBackdrop").addEventListener("click", closeCart);
+    document.getElementById("clearCartBtn").addEventListener("click", () => { cart = {}; saveCart(); });
+
+    document.getElementById("sendWhatsappOrderBtn").addEventListener("click", () => {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => ({ item: products.find(p => p.id === id), qty }))
+        .filter(x => x.item && x.qty > 0);
+      if (entries.length === 0) {
+        showFeedback("أضف صنفًا واحدًا على الأقل إلى السلة قبل الإرسال.");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const note = document.getElementById("customerNote").value.trim();
+      const lines = ["مرحباً محل سيلا، أريد تأكيد الطلب التالي:"];
+      if (name) lines.push(`الاسم: ${name}`);
+      entries.forEach(({ item, qty }) => {
+        const unit = item.isBulk ? "كجم" : "قطعة";
+        lines.push(`• ${item.name} — ${qty} ${unit} (${item.priceNum * qty} ج.م)`);
+      });
+      const total = entries.reduce((sum, x) => sum + (x.item.priceNum * x.qty), 0);
+      lines.push(`الإجمالي المبدئي: ${total} ج.م`);
+      if (note) lines.push(`ملاحظات: ${note}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    });
+
+    renderCartUI();
+  </script>
+</body>
+</html>
